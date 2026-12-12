@@ -429,6 +429,26 @@ export const INITIAL_GAMES = [
     totalAchievements: 45,
     isFavorite: true,
     personalNotes: "Fresh playthrough started! Night City looks breathtaking with full Path Tracing and Ray Reconstruction on the RTX 4080 and ROG Nebula HDR display."
+  },
+  {
+    id: "game-fc5",
+    title: "Far Cry 5",
+    genre: "FPS / Action Adventure",
+    platform: "Ubisoft Connect",
+    hoursPlayed: 0.0,
+    lastPlayed: "Just now",
+    status: "Playing",
+    rating: 5,
+    completionPercentage: 0,
+    profileMode: "Turbo",
+    coverImage: "./covers/far-cry-5.jpg",
+    bannerImage: "./covers/far-cry-5.jpg",
+    description: "Welcome to Hope County, Montana, land of the free and the brave, but also home to a fanatical doomsday cult known as The Project at Eden's Gate. Stand up to Joseph Seed and his Heralds across vast open countryside, forests, and rivers.",
+    tags: ["Hope County", "Open World", "FPS", "Co-op", "Dunia Engine"],
+    achievementsUnlocked: 0,
+    totalAchievements: 50,
+    isFavorite: true,
+    personalNotes: "Deploying to Hope County, Montana. Ultra textures and volumetric fog look super crisp on the 240Hz ROG Nebula HDR display."
   }
 ];
 
@@ -438,21 +458,21 @@ export const INITIAL_GAMES = [
 export const EMPTY_PLACEHOLDER_SLOTS = [
   {
     id: "placeholder-slot-1",
-    slotNumber: "15",
+    slotNumber: "16",
     sectorCode: "SECTOR-DELTA // UNALLOCATED",
     titlePrompt: "Click to Register Game",
     description: "Empty high-performance slot. Ready for direct library synchronization."
   },
   {
     id: "placeholder-slot-2",
-    slotNumber: "16",
+    slotNumber: "17",
     sectorCode: "SECTOR-EPSILON // STANDBY",
     titlePrompt: "Empty Vault Slot",
     description: "Awaiting local executable or cloud game deployment."
   },
   {
     id: "placeholder-slot-3",
-    slotNumber: "17",
+    slotNumber: "18",
     sectorCode: "SECTOR-ZETA // RESERVED",
     titlePrompt: "Mount New Title",
     description: "Reserved Armoury Crate profile container."
