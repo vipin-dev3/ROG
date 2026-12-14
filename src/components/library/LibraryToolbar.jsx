@@ -2,13 +2,9 @@ import React from 'react';
 import { 
   Search, 
   Plus, 
-  Filter, 
-  ArrowUpDown, 
-  Layers, 
-  Gamepad,
   X
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { GENRES, PLATFORMS } from '../../data/gamesData';
 import RogSlashes from '../common/RogSlashes';
 import { playUiClick } from '../../utils/soundEffects';

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Plus, Disc3, ShieldAlert, Cpu } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { Plus, Disc3 } from 'lucide-react';
+import { useRog } from '../../context/useRog';
 import { playUiClick } from '../../utils/soundEffects';
 
 export default function PlaceholderCard({ slot, isPrimaryAdd = false }) {

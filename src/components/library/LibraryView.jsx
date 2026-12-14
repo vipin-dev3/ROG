@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { EMPTY_PLACEHOLDER_SLOTS } from '../../data/gamesData';
 import LibraryToolbar from './LibraryToolbar';
 import GameCard from './GameCard';

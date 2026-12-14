@@ -1,5 +1,5 @@
 import React from 'react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import RogSlashes from '../common/RogSlashes';
 
 export default function TelemetryCards() {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { X, Sliders, Cpu, Zap, Wind, Check } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { X, Cpu, Zap, Wind, Check } from 'lucide-react';
+import { useRog } from '../../context/useRog';
 import { playUiClick } from '../../utils/soundEffects';
 
 export default function ManualModeModal({ isOpen, onClose }) {

@@ -3,13 +3,12 @@ import {
   Play, 
   Star, 
   Clock, 
-  MoreVertical, 
   Flame, 
   Trophy, 
   PlusCircle,
   Edit2
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { playUiClick, playGameLaunchSound } from '../../utils/soundEffects';
 
 export default function GameCard({ game }) {

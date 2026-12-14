@@ -6,13 +6,9 @@ import {
   Palette, 
   Settings, 
   Menu, 
-  Sliders, 
-  User, 
-  Compass,
-  Flame,
-  ChevronRight
+  User
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { playUiClick } from '../../utils/soundEffects';
 
 export default function Sidebar() {

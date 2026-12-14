@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   X, 
   Play, 
@@ -7,83 +7,47 @@ import {
   Trash2, 
   Star, 
   Flame, 
-  PlusCircle,
-  CheckCircle,
   Edit2,
   Edit3,
-  Save,
-  RotateCcw,
-  Sliders,
-  Image,
-  Tag,
-  Gamepad2,
-  ChevronRight
+  Save
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
-import { GENRES, PLATFORMS, OPERATING_MODES } from '../../data/gamesData';
+import { useRog } from '../../context/useRog';
+import { PLATFORMS } from '../../data/gamesData';
 import { playUiClick, playGameLaunchSound } from '../../utils/soundEffects';
 
-export default function GameDetailModal() {
-  const { 
-    selectedGameForModal, 
-    setSelectedGameForModal, 
-    isEditingGameModal,
-    setIsEditingGameModal,
-    updateGame, 
-    deleteGame, 
-    logHours, 
-    setActiveLaunchingGame 
-  } = useRog();
+function buildFormData(game) {
+  return {
+    title: game.title || '',
+    genre: game.genre || '',
+    platform: game.platform || 'Steam',
+    status: game.status || 'Playing',
+    rating: game.rating ?? 5,
+    profileMode: game.profileMode || 'Turbo',
+    hoursPlayed: game.hoursPlayed ?? 0,
+    completionPercentage: game.completionPercentage ?? 0,
+    achievementsUnlocked: game.achievementsUnlocked ?? 0,
+    totalAchievements: game.totalAchievements ?? 50,
+    coverImage: game.coverImage || '',
+    bannerImage: game.bannerImage || '',
+    description: game.description || '',
+    tags: Array.isArray(game.tags) ? game.tags.join(', ') : (game.tags || ''),
+    personalNotes: game.personalNotes || ''
+  };
+}
 
+function GameDetailModalContent({
+  game,
+  isEditingGameModal,
+  setSelectedGameForModal,
+  setIsEditingGameModal,
+  updateGame,
+  deleteGame,
+  logHours,
+  setActiveLaunchingGame
+}) {
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({
-    title: '',
-    genre: '',
-    platform: '',
-    status: 'Playing',
-    rating: 5,
-    profileMode: 'Turbo',
-    hoursPlayed: 0,
-    completionPercentage: 100,
-    achievementsUnlocked: 0,
-    totalAchievements: 50,
-    coverImage: '',
-    bannerImage: '',
-    description: '',
-    tags: '',
-    personalNotes: ''
-  });
-
-  useEffect(() => {
-    if (selectedGameForModal) {
-      setFormData({
-        title: selectedGameForModal.title || '',
-        genre: selectedGameForModal.genre || '',
-        platform: selectedGameForModal.platform || 'Steam',
-        status: selectedGameForModal.status || 'Playing',
-        rating: selectedGameForModal.rating ?? 5,
-        profileMode: selectedGameForModal.profileMode || 'Turbo',
-        hoursPlayed: selectedGameForModal.hoursPlayed ?? 0,
-        completionPercentage: selectedGameForModal.completionPercentage ?? 0,
-        achievementsUnlocked: selectedGameForModal.achievementsUnlocked ?? 0,
-        totalAchievements: selectedGameForModal.totalAchievements ?? 50,
-        coverImage: selectedGameForModal.coverImage || '',
-        bannerImage: selectedGameForModal.bannerImage || '',
-        description: selectedGameForModal.description || '',
-        tags: Array.isArray(selectedGameForModal.tags) 
-          ? selectedGameForModal.tags.join(', ') 
-          : (selectedGameForModal.tags || ''),
-        personalNotes: selectedGameForModal.personalNotes || ''
-      });
-      setIsEditing(Boolean(isEditingGameModal));
-      setConfirmDelete(false);
-    }
-  }, [selectedGameForModal, isEditingGameModal]);
-
-  if (!selectedGameForModal) return null;
-
-  const game = selectedGameForModal;
+  const [isEditing, setIsEditing] = useState(Boolean(isEditingGameModal));
+  const [formData, setFormData] = useState(() => buildFormData(game));
 
   const handleLaunch = () => {
     playGameLaunchSound();
@@ -136,24 +100,7 @@ export default function GameDetailModal() {
     playUiClick();
     setIsEditing(false);
     setIsEditingGameModal(false);
-    // Reset formData back to original game
-    setFormData({
-      title: game.title || '',
-      genre: game.genre || '',
-      platform: game.platform || 'Steam',
-      status: game.status || 'Playing',
-      rating: game.rating ?? 5,
-      profileMode: game.profileMode || 'Turbo',
-      hoursPlayed: game.hoursPlayed ?? 0,
-      completionPercentage: game.completionPercentage ?? 0,
-      achievementsUnlocked: game.achievementsUnlocked ?? 0,
-      totalAchievements: game.totalAchievements ?? 50,
-      coverImage: game.coverImage || '',
-      bannerImage: game.bannerImage || '',
-      description: game.description || '',
-      tags: Array.isArray(game.tags) ? game.tags.join(', ') : (game.tags || ''),
-      personalNotes: game.personalNotes || ''
-    });
+    setFormData(buildFormData(game));
   };
 
   const handleDelete = () => {
@@ -711,5 +658,34 @@ export default function GameDetailModal() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function GameDetailModal() {
+  const {
+    selectedGameForModal,
+    setSelectedGameForModal,
+    isEditingGameModal,
+    setIsEditingGameModal,
+    updateGame,
+    deleteGame,
+    logHours,
+    setActiveLaunchingGame
+  } = useRog();
+
+  if (!selectedGameForModal) return null;
+
+  return (
+    <GameDetailModalContent
+      key={`${selectedGameForModal.id}-${isEditingGameModal}`}
+      game={selectedGameForModal}
+      isEditingGameModal={isEditingGameModal}
+      setSelectedGameForModal={setSelectedGameForModal}
+      setIsEditingGameModal={setIsEditingGameModal}
+      updateGame={updateGame}
+      deleteGame={deleteGame}
+      logHours={logHours}
+      setActiveLaunchingGame={setActiveLaunchingGame}
+    />
   );
 }

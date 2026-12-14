@@ -1,27 +1,22 @@
 import React, { useRef, useState } from 'react';
 import { 
-  Settings, 
   Volume2, 
-  VolumeX, 
   Download, 
   Upload, 
   RotateCcw, 
   ShieldCheck, 
   Cpu, 
   HardDrive, 
-  Check, 
   Info,
   LogOut,
   UserCheck,
   Edit2,
   Edit3,
   Save,
-  X,
-  Laptop,
   Sun,
   Moon
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import RogSlashes from '../common/RogSlashes';
 import { playUiClick, playModeSwitchSound } from '../../utils/soundEffects';
 
@@ -365,7 +360,7 @@ export default function SettingsView() {
             </h3>
 
             <p className="text-xs text-gray-400 font-sans leading-relaxed">
-              All added games, edits, custom telemetry profiles, and machine settings persist locally in your browser storage across all 13 titles.
+              All added games, edits, custom telemetry profiles, and machine settings persist locally in your browser storage across all {games.length} titles.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">

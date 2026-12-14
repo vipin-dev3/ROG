@@ -1,18 +1,15 @@
 import React, { useState } from 'react';
 import { 
   ShieldCheck, 
-  Lock, 
   User, 
   Key, 
   Eye, 
   EyeOff, 
   AlertTriangle, 
   CheckCircle2, 
-  Cpu, 
-  Terminal,
-  Zap
+  Terminal
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { playUiClick, playAuthSuccessSound, playAuthErrorSound } from '../../utils/soundEffects';
 import RogVLogo from '../common/RogVLogo';
 

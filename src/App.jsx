@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { RogProvider, useRog } from './context/RogContext';
+import { RogProvider } from './context/RogContext';
+import { useRog } from './context/useRog';
 import LoginPage from './components/auth/LoginPage';
 import Header from './components/header/Header';
 import Sidebar from './components/sidebar/Sidebar';

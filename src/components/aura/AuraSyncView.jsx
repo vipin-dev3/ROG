@@ -2,18 +2,10 @@ import React from 'react';
 import { 
   Palette, 
   Lightbulb, 
-  Activity, 
-  Zap, 
-  RefreshCw, 
-  Sliders, 
   Sun,
-  Shield,
-  Mouse,
-  Keyboard,
-  Headphones,
-  Monitor
+  Shield
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { AURA_EFFECTS } from '../../data/gamesData';
 import RogSlashes from '../common/RogSlashes';
 import { playUiClick } from '../../utils/soundEffects';

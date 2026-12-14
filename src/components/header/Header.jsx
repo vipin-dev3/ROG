@@ -6,28 +6,22 @@ import {
   Volume2, 
   VolumeX, 
   Smartphone, 
-  FileText, 
   Palette,
-  Activity,
-  Cpu,
   Layers,
   LogOut,
-  ShieldCheck,
   Sun,
   Moon
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { playUiClick } from '../../utils/soundEffects';
 import RogVLogo from '../common/RogVLogo';
 
 export default function Header() {
   const { 
-    operatingMode, 
     currentModeConfig, 
     telemetry, 
     soundEnabled, 
     setSoundEnabled,
-    activeTab,
     setActiveTab,
     currentUser,
     logout,

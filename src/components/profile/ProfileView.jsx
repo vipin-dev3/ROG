@@ -4,31 +4,20 @@ import {
   Cpu, 
   Activity, 
   ShieldCheck, 
-  Server, 
-  BatteryCharging, 
   Radio, 
   Gauge, 
   BarChart3, 
   TrendingUp, 
-  RefreshCw, 
   CheckCircle2, 
-  User, 
-  Clock, 
   Flame, 
-  Layers, 
-  Sliders, 
   Database,
-  ArrowUpRight,
   Eye,
   EyeOff,
-  Maximize2,
   Scan,
   Fan,
-  Wifi,
   Sparkles
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
-import RogSlashes from '../common/RogSlashes';
+import { useRog } from '../../context/useRog';
 import RogVLogo from '../common/RogVLogo';
 import { playUiClick } from '../../utils/soundEffects';
 
@@ -39,7 +28,6 @@ export default function ProfileView() {
     telemetry, 
     operatingMode, 
     games, 
-    auraColor, 
     theme 
   } = useRog();
 

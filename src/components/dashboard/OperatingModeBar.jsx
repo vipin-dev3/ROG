@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { 
   LayoutGrid, 
   Feather, 
@@ -7,7 +7,7 @@ import {
   Wrench,
   Sliders
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import RogSlashes from '../common/RogSlashes';
 import { playUiClick } from '../../utils/soundEffects';
 

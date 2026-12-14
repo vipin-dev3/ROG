@@ -1,14 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   INITIAL_GAMES,
   ROG_SYSTEM_SPECS,
   OPERATING_MODES,
-  CONNECTED_DEVICES,
-  AURA_EFFECTS
+  CONNECTED_DEVICES
 } from '../data/gamesData';
 import { playModeSwitchSound, setMuted as setAudioMuted } from '../utils/soundEffects';
+import { RogContext } from './useRog';
 
-const RogContext = createContext();
+const GATEWAY_USER = import.meta.env.VITE_GATEWAY_USER || 'Dracula';
+const GATEWAY_PASS = import.meta.env.VITE_GATEWAY_PASS || 'Game';
+const parsedInterval = Number(import.meta.env.VITE_TELEMETRY_INTERVAL_MS);
+const TELEMETRY_INTERVAL_MS =
+  Number.isFinite(parsedInterval) && parsedInterval >= 250 ? parsedInterval : 1800;
 
 export function RogProvider({ children }) {
   // Authentication State
@@ -20,7 +24,7 @@ export function RogProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(() => {
     const alias = localStorage.getItem('rog_user_alias');
     if (alias) return alias;
-    return (localStorage.getItem('rog_auth_token') || sessionStorage.getItem('rog_auth_token')) ? 'Dracula' : null;
+    return (localStorage.getItem('rog_auth_token') || sessionStorage.getItem('rog_auth_token')) ? GATEWAY_USER : null;
   });
 
   const updateCurrentUser = (newAlias) => {
@@ -35,9 +39,9 @@ export function RogProvider({ children }) {
     const trimmedUser = (username || '').trim();
     const trimmedPass = (password || '').trim();
 
-    if (trimmedUser === 'Dracula' && trimmedPass === 'Game') {
+    if (trimmedUser === GATEWAY_USER && trimmedPass === GATEWAY_PASS) {
       setIsAuthenticated(true);
-      setCurrentUser('Dracula');
+      setCurrentUser(GATEWAY_USER);
       if (rememberMe) {
         localStorage.setItem('rog_auth_token', 'dracula_authorized');
       } else {
@@ -264,7 +268,7 @@ export function RogProvider({ children }) {
           cpuVoltage: Math.round(1150 + jitter(40))
         };
       });
-    }, 1800);
+    }, TELEMETRY_INTERVAL_MS);
 
     return () => clearInterval(interval);
   }, [operatingMode]);
@@ -412,13 +416,5 @@ export function RogProvider({ children }) {
       {children}
     </RogContext.Provider>
   );
-}
-
-export function useRog() {
-  const context = useContext(RogContext);
-  if (!context) {
-    throw new Error('useRog must be used within a RogProvider');
-  }
-  return context;
 }
 

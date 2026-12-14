@@ -7,17 +7,15 @@ import {
   Mouse, 
   Keyboard, 
   Headphones, 
-  Monitor,
-  CheckCircle2,
-  ExternalLink
+  Monitor
 } from 'lucide-react';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import RogSlashes from '../common/RogSlashes';
 import RogVLogo from '../common/RogVLogo';
 import { playUiClick } from '../../utils/soundEffects';
 
 export default function LaptopView() {
-  const { systemSpecs, devices, setDevices, setActiveTab, auraColor, operatingMode, theme } = useRog();
+  const { systemSpecs, devices, setDevices, setActiveTab, auraColor, theme } = useRog();
   const isLight = theme === 'light';
   const [devicesExpanded, setDevicesExpanded] = useState(true);
 

@@ -1,39 +1,30 @@
 import React, { useState, useEffect } from 'react';
-import { X, Play, CheckCircle2, ShieldCheck, Flame, Cpu } from 'lucide-react';
+import { X, CheckCircle2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { useRog } from '../../context/RogContext';
+import { useRog } from '../../context/useRog';
 import { playUiClick } from '../../utils/soundEffects';
 import RogVLogo from '../common/RogVLogo';
 
-export default function GameLaunchOverlay() {
-  const { activeLaunchingGame, setActiveLaunchingGame, logHours } = useRog();
+const LAUNCH_STEPS = [
+  'INITIALIZING ARMOURY CRATE GPU DRIVERS...',
+  'ENGAGING ROG INTELLIGENT COOLING & FAN CURVES...',
+  'APPLYING AURA SYNC RGB PROFILE...',
+  'SETTING NEBULA DISPLAY TO 240Hz G-SYNC ULTRA...',
+  'DISPATCHING HIGH PRIORITY CPU CORES...',
+  'EXECUTING TARGET APPLICATION...'
+];
+
+function GameLaunchOverlayContent({ activeLaunchingGame, setActiveLaunchingGame, logHours }) {
   const [progress, setProgress] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [isLaunched, setIsLaunched] = useState(false);
 
-  const steps = [
-    "INITIALIZING ARMOURY CRATE GPU DRIVERS...",
-    "ENGAGING ROG INTELLIGENT COOLING & FAN CURVES...",
-    "APPLYING AURA SYNC RGB PROFILE...",
-    "SETTING NEBULA DISPLAY TO 240Hz G-SYNC ULTRA...",
-    "DISPATCHING HIGH PRIORITY CPU CORES...",
-    "EXECUTING TARGET APPLICATION..."
-  ];
-
   useEffect(() => {
-    if (!activeLaunchingGame) {
-      setProgress(0);
-      setStepIndex(0);
-      setIsLaunched(false);
-      return;
-    }
-
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           setIsLaunched(true);
-          // Celebration confetti
           try {
             confetti({
               particleCount: 50,
@@ -55,9 +46,7 @@ export default function GameLaunchOverlay() {
     }, 180);
 
     return () => clearInterval(interval);
-  }, [activeLaunchingGame]);
-
-  if (!activeLaunchingGame) return null;
+  }, []);
 
   const handleClose = () => {
     playUiClick();
@@ -100,7 +89,7 @@ export default function GameLaunchOverlay() {
         <div className="mt-8 space-y-3">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-rog-red font-semibold tracking-wider">
-              {steps[stepIndex]}
+              {LAUNCH_STEPS[stepIndex]}
             </span>
             <span className="text-white font-bold">{progress}%</span>
           </div>
@@ -135,6 +124,20 @@ export default function GameLaunchOverlay() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function GameLaunchOverlay() {
+  const { activeLaunchingGame, setActiveLaunchingGame, logHours } = useRog();
+  if (!activeLaunchingGame) return null;
+
+  return (
+    <GameLaunchOverlayContent
+      key={activeLaunchingGame.id}
+      activeLaunchingGame={activeLaunchingGame}
+      setActiveLaunchingGame={setActiveLaunchingGame}
+      logHours={logHours}
+    />
   );
 }
 
