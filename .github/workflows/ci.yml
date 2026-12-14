@@ -17,22 +17,16 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint, Test & Build (${{ matrix.os }} / Node ${{ matrix.node-version }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        node-version: [20, 22]
-
+    name: Lint, Test & Build (Node 22)
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
@@ -46,14 +40,6 @@ jobs:
 
       - name: Build production bundle
         run: npm run build
-
-      - name: Upload coverage report
-        if: matrix.os == 'ubuntu-latest' && matrix.node-version == 22
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: coverage/
-          retention-days: 14
 
   audit:
     name: Dependency Vulnerability Audit

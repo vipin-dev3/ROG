@@ -161,7 +161,7 @@ ROG/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/              # Bug report & feature request templates
 │   ├── workflows/
-│   │   ├── ci.yml                   # Multi-OS (Ubuntu/macOS/Windows) x Node 20/22 CI + audit
+│   │   ├── ci.yml                   # GitHub Actions CI (Ubuntu / Node 22 lint, test, build & audit)
 │   │   ├── deploy.yml               # Verified GitHub Pages deployment on main
 │   │   └── release.yml              # Tagged (v*) dist bundle & SHA256 GitHub Release
 │   ├── PULL_REQUEST_TEMPLATE.md     # PR verification checklist
