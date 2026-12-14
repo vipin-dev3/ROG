@@ -1,0 +1,27 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=1500"]
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: oxlint
+        name: oxlint (--deny-warnings)
+        entry: npm run lint
+        language: system
+        pass_filenames: false
+        files: \.(js|jsx)$
+
+      - id: vitest
+        name: vitest unit & component tests
+        entry: npm test
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
