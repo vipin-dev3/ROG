@@ -14,7 +14,9 @@ import {
   Edit3,
   Save,
   Sun,
-  Moon
+  Moon,
+  Copy,
+  Check
 } from 'lucide-react';
 import { useRog } from '../../context/useRog';
 import RogSlashes from '../common/RogSlashes';
@@ -38,7 +40,28 @@ export default function SettingsView() {
   } = useRog();
 
   const [notification, setNotification] = useState('');
+  const [specsCopied, setSpecsCopied] = useState(false);
   const fileInputRef = useRef(null);
+
+  const handleCopySpecs = async () => {
+    playUiClick();
+    const specText = [
+      `Model: ${systemSpecs.modelName}`,
+      `CPU: ${systemSpecs.cpu?.model || ''}`,
+      `GPU: ${systemSpecs.gpu?.model || ''}`,
+      `Display: ${systemSpecs.display?.panel || ''}`,
+      `Memory: ${systemSpecs.memory?.installedRam || ''}`,
+      `Storage: ${systemSpecs.storage?.drive || ''}`,
+      `BIOS: ${systemSpecs.biosVersion || ''}`
+    ].join('\n');
+    try {
+      await navigator.clipboard?.writeText(specText);
+      setSpecsCopied(true);
+      setTimeout(() => setSpecsCopied(false), 2000);
+    } catch {
+      showToast('Clipboard access unavailable in this context.');
+    }
+  };
 
   // Hardware Specs Edit State
   const [isEditingSpecs, setIsEditingSpecs] = useState(false);
@@ -265,7 +288,7 @@ export default function SettingsView() {
                   setSoundEnabled(!soundEnabled);
                   if (!soundEnabled) playModeSwitchSound('turbo');
                 }}
-                className={`px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all ${
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs font-mono font-bold transition-all shrink-0 ${
                   soundEnabled
                     ? 'bg-rog-red text-white shadow-[0_0_12px_rgba(255,0,51,0.5)]'
                     : 'bg-[#1e1e2c] text-gray-400'
@@ -278,9 +301,9 @@ export default function SettingsView() {
 
           {/* Security Clearance & Call Sign */}
           <div className="bg-[#101016] border border-[#1e1e2c] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold font-sans tracking-wide text-white uppercase flex items-center space-x-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                 <span>Security Clearance & Session</span>
               </h3>
 
@@ -290,9 +313,9 @@ export default function SettingsView() {
                     playUiClick();
                     setIsEditingAlias(true);
                   }}
-                  className="text-xs font-mono text-rog-red hover:underline flex items-center space-x-1"
+                  className="min-h-[44px] sm:min-h-[32px] px-2 text-xs font-mono text-rog-red hover:underline flex items-center space-x-1 shrink-0"
                 >
-                  <Edit2 className="w-3 h-3" />
+                  <Edit2 className="w-3.5 h-3.5" />
                   <span>Edit Call Sign</span>
                 </button>
               )}
@@ -300,9 +323,9 @@ export default function SettingsView() {
 
             <div className="p-3.5 rounded-xl bg-[#14141d] border border-[#222232] space-y-3">
               {!isEditingAlias ? (
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold text-gray-200 flex items-center gap-2">
+                    <p className="text-xs font-bold text-gray-200 flex flex-wrap items-center gap-2">
                       <UserCheck className="w-4 h-4 text-emerald-400" />
                       <span>{currentUser?.toUpperCase() || 'DRACULA'}</span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
@@ -319,31 +342,31 @@ export default function SettingsView() {
                       playUiClick();
                       logout();
                     }}
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#1e1e2a] hover:bg-rog-red text-gray-300 hover:text-white border border-[#2b2b3c] hover:border-transparent flex items-center space-x-1.5 transition-colors"
+                    className="min-h-[44px] sm:min-h-[34px] px-4 py-2 rounded-lg text-xs font-mono font-bold bg-[#1e1e2a] hover:bg-rog-red text-gray-300 hover:text-white border border-[#2b2b3c] hover:border-transparent flex items-center justify-center space-x-1.5 transition-colors"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Logout</span>
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSaveAlias} className="flex items-center gap-2">
+                <form onSubmit={handleSaveAlias} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                   <input
                     type="text"
                     value={aliasInput}
                     onChange={(e) => setAliasInput(e.target.value)}
                     placeholder="Enter User Alias (Dracula)"
-                    className="flex-1 bg-[#1a1a28] border border-[#2e2e42] focus:border-rog-red text-xs text-white px-3 py-1.5 rounded-lg outline-none font-mono"
+                    className="flex-1 min-w-[160px] min-h-[44px] bg-[#1a1a28] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 bg-rog-red text-white text-xs font-mono rounded-lg hover:bg-[#ff1a47]"
+                    className="min-h-[44px] px-4 py-2 bg-rog-red text-white text-xs font-mono rounded-lg hover:bg-[#ff1a47]"
                   >
                     Save
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsEditingAlias(false)}
-                    className="px-2.5 py-1.5 bg-[#1e1e2c] text-gray-300 text-xs font-mono rounded-lg"
+                    className="min-h-[44px] px-4 py-2 bg-[#1e1e2c] text-gray-300 text-xs font-mono rounded-lg"
                   >
                     Cancel
                   </button>
@@ -363,10 +386,10 @@ export default function SettingsView() {
               All added games, edits, custom telemetry profiles, and machine settings persist locally in your browser storage across all {games.length} titles.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-3 pt-2">
               <button
                 onClick={handleExportJson}
-                className="px-4 py-2.5 bg-[#171722] hover:bg-[#202030] border border-[#2b2b3e] text-xs font-mono text-gray-200 hover:text-white rounded-lg flex items-center space-x-2 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 bg-[#171722] hover:bg-[#202030] border border-[#2b2b3e] text-xs font-mono text-gray-200 hover:text-white rounded-lg flex items-center justify-center space-x-2 transition-colors"
               >
                 <Download className="w-4 h-4 text-cyan-400" />
                 <span>Export Library JSON</span>
@@ -374,7 +397,7 @@ export default function SettingsView() {
 
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2.5 bg-[#171722] hover:bg-[#202030] border border-[#2b2b3e] text-xs font-mono text-gray-200 hover:text-white rounded-lg flex items-center space-x-2 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 bg-[#171722] hover:bg-[#202030] border border-[#2b2b3e] text-xs font-mono text-gray-200 hover:text-white rounded-lg flex items-center justify-center space-x-2 transition-colors"
               >
                 <Upload className="w-4 h-4 text-emerald-400" />
                 <span>Import JSON Backup</span>
@@ -389,7 +412,7 @@ export default function SettingsView() {
 
               <button
                 onClick={handleReset}
-                className="px-4 py-2.5 bg-[#1f1214] hover:bg-[#2b1619] border border-rog-red/40 text-xs font-mono text-rog-red rounded-lg flex items-center space-x-2 transition-colors"
+                className="min-h-[44px] px-4 py-2.5 bg-[#1f1214] hover:bg-[#2b1619] border border-rog-red/40 text-xs font-mono text-rog-red rounded-lg flex items-center justify-center space-x-2 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Factory Reset Vault</span>
@@ -401,33 +424,43 @@ export default function SettingsView() {
         {/* Right Side: Machine Hardware Specifications (Editable) */}
         <div className="lg:col-span-6 space-y-5">
           <div className="bg-[#101016] border border-[#1e1e2c] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold font-sans tracking-wide text-white uppercase flex items-center space-x-2">
                 <Cpu className="w-4 h-4 text-rog-red" />
                 <span>Machine Hardware Specifications</span>
               </h3>
 
               {!isEditingSpecs ? (
-                <button
-                  onClick={handleStartEditSpecs}
-                  className="px-3 py-1 rounded bg-[#1b1b28] hover:bg-rog-red text-gray-200 hover:text-white border border-[#2e2e42] hover:border-transparent text-xs font-mono font-bold flex items-center space-x-1.5 transition-colors"
-                >
-                  <Edit3 className="w-3.5 h-3.5 text-rog-red" />
-                  <span>Edit Specs</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopySpecs}
+                    className="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded bg-[#1b1b28] hover:bg-[#252538] text-gray-200 hover:text-white border border-[#2e2e42] text-xs font-mono font-bold flex items-center space-x-1.5 transition-colors"
+                  >
+                    {specsCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-cyan-400" />}
+                    <span>{specsCopied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                  <button
+                    onClick={handleStartEditSpecs}
+                    className="min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded bg-[#1b1b28] hover:bg-rog-red text-gray-200 hover:text-white border border-[#2e2e42] hover:border-transparent text-xs font-mono font-bold flex items-center space-x-1.5 transition-colors"
+                  >
+                    <Edit3 className="w-3.5 h-3.5 text-rog-red" />
+                    <span>Edit Specs</span>
+                  </button>
+                </div>
               ) : (
                 <div className="flex items-center space-x-2">
                   <button
                     type="button"
                     onClick={() => setIsEditingSpecs(false)}
-                    className="px-2.5 py-1 bg-[#1a1a26] text-gray-300 text-xs font-mono rounded"
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 bg-[#1a1a26] text-gray-300 text-xs font-mono rounded"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={handleRestoreSpecs}
-                    className="px-2.5 py-1 bg-[#251518] border border-rog-red/30 text-rog-red text-xs font-mono rounded hover:bg-[#35181c]"
+                    className="min-h-[44px] sm:min-h-[32px] px-3 py-1 bg-[#251518] border border-rog-red/30 text-rog-red text-xs font-mono rounded hover:bg-[#35181c]"
                   >
                     Reset Defaults
                   </button>
@@ -436,35 +469,35 @@ export default function SettingsView() {
             </div>
 
             {!isEditingSpecs ? (
-              /* View Specifications */
-              <div className="space-y-2 text-xs font-mono">
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Chassis Model:</span>
-                  <span className="text-white font-bold">{systemSpecs.modelName}</span>
+              /* View Specifications (Stacks cleanly on narrow mobile, tabular rows on >= sm) */
+              <div className="space-y-2 text-xs font-mono tabular-nums">
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Chassis Model:</span>
+                  <span className="text-white font-bold break-words sm:text-right">{systemSpecs.modelName}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Processor (CPU):</span>
-                  <span className="text-white truncate max-w-[280px]">{systemSpecs.cpu?.model}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Processor (CPU):</span>
+                  <span className="text-white break-words sm:text-right">{systemSpecs.cpu?.model}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Graphics (GPU):</span>
-                  <span className="text-white truncate max-w-[280px]">{systemSpecs.gpu?.model}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Graphics (GPU):</span>
+                  <span className="text-white break-words sm:text-right">{systemSpecs.gpu?.model}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Display Panel:</span>
-                  <span className="text-white truncate max-w-[280px]">{systemSpecs.display?.panel}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Display Panel:</span>
+                  <span className="text-white break-words sm:text-right">{systemSpecs.display?.panel}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">System Memory:</span>
-                  <span className="text-white truncate max-w-[280px]">{systemSpecs.memory?.installedRam}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">System Memory:</span>
+                  <span className="text-white break-words sm:text-right">{systemSpecs.memory?.installedRam}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Primary Storage:</span>
-                  <span className="text-white truncate max-w-[280px]">{systemSpecs.storage?.drive}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Primary Storage:</span>
+                  <span className="text-white break-words sm:text-right">{systemSpecs.storage?.drive}</span>
                 </div>
-                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex justify-between items-center">
-                  <span className="text-gray-400">Firmware BIOS:</span>
-                  <span className="text-rog-red font-bold">{systemSpecs.biosVersion}</span>
+                <div className="p-2.5 rounded bg-[#14141d] border border-[#20202e] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 sm:gap-4">
+                  <span className="text-gray-400 shrink-0">Firmware BIOS:</span>
+                  <span className="text-rog-red font-bold break-words sm:text-right">{systemSpecs.biosVersion}</span>
                 </div>
               </div>
             ) : (
@@ -476,7 +509,7 @@ export default function SettingsView() {
                     type="text"
                     value={specsForm.modelName}
                     onChange={(e) => setSpecsForm({ ...specsForm, modelName: e.target.value })}
-                    className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-sans"
+                    className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
                   />
                 </div>
 
@@ -486,7 +519,7 @@ export default function SettingsView() {
                     type="text"
                     value={specsForm.cpuModel}
                     onChange={(e) => setSpecsForm({ ...specsForm, cpuModel: e.target.value })}
-                    className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-sans"
+                    className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
                   />
                 </div>
 
@@ -496,7 +529,7 @@ export default function SettingsView() {
                     type="text"
                     value={specsForm.gpuModel}
                     onChange={(e) => setSpecsForm({ ...specsForm, gpuModel: e.target.value })}
-                    className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-sans"
+                    className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
                   />
                 </div>
 
@@ -506,18 +539,18 @@ export default function SettingsView() {
                     type="text"
                     value={specsForm.displayPanel}
                     onChange={(e) => setSpecsForm({ ...specsForm, displayPanel: e.target.value })}
-                    className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-sans"
+                    className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-gray-400 uppercase mb-1">System Memory</label>
                     <input
                       type="text"
                       value={specsForm.ram}
                       onChange={(e) => setSpecsForm({ ...specsForm, ram: e.target.value })}
-                      className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-sans"
+                      className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
                     />
                   </div>
 
@@ -527,7 +560,7 @@ export default function SettingsView() {
                       type="text"
                       value={specsForm.bios}
                       onChange={(e) => setSpecsForm({ ...specsForm, bios: e.target.value })}
-                      className="w-full bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-white px-3 py-1.5 rounded-lg outline-none font-mono"
+                      className="w-full min-h-[44px] bg-[#181824] border border-[#2e2e42] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -536,13 +569,13 @@ export default function SettingsView() {
                   <button
                     type="button"
                     onClick={() => setIsEditingSpecs(false)}
-                    className="px-4 py-2 bg-[#1b1b26] text-gray-300 rounded-lg hover:bg-[#252538]"
+                    className="min-h-[44px] px-4 py-2 bg-[#1b1b26] text-gray-300 rounded-lg hover:bg-[#252538]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 bg-rog-red hover:bg-[#ff1a47] text-white font-bold rounded-lg shadow-[0_0_15px_rgba(255,0,51,0.5)] flex items-center space-x-1.5"
+                    className="min-h-[44px] px-5 py-2 bg-rog-red hover:bg-[#ff1a47] text-white font-bold rounded-lg shadow-[0_0_15px_rgba(255,0,51,0.5)] flex items-center space-x-1.5"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Save Specifications</span>

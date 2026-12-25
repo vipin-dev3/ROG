@@ -45,7 +45,10 @@ export default function LaptopView() {
   return (
     <div className="flex flex-col space-y-5 select-none">
       {/* View Title */}
-      <h1 className={`text-2xl font-bold font-sans tracking-wide ${isLight ? 'text-gray-900' : 'text-white'} flex items-center`}>
+      <h1
+        className={`font-bold font-sans tracking-wide ${isLight ? 'text-gray-900' : 'text-white'} flex items-center`}
+        style={{ fontSize: 'clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem)' }}
+      >
         Home
       </h1>
 
@@ -62,16 +65,16 @@ export default function LaptopView() {
         />
 
         {/* 3D / Cyberpunk Laptop Illustration */}
-        <div className="relative w-full max-w-[380px] h-[220px] flex items-center justify-center">
+        <div className="relative w-full max-w-[380px] h-[205px] sm:h-[220px] flex items-center justify-center">
           {/* Laptop Lid & Screen */}
-          <div className="relative w-[300px] h-[170px] bg-[#14141d] rounded-t-lg border-2 border-[#2b2b3a] shadow-2xl overflow-hidden flex flex-col justify-between p-2">
+          <div className="relative w-[86%] max-w-[300px] h-[160px] sm:h-[170px] bg-[#14141d] rounded-t-lg border-2 border-[#2b2b3a] shadow-2xl overflow-hidden flex flex-col justify-between p-2">
             {/* Screen Bezel & Camera */}
             <div className="flex justify-center items-center w-full">
               <div className="w-1.5 h-1.5 rounded-full bg-gray-600 ring-1 ring-black/40" />
             </div>
 
             {/* ROG Screen Display Wallpaper */}
-            <div className="relative w-full h-[142px] bg-gradient-to-br from-[#0c0a18] via-[#1a0b1e] to-[#0a0a0e] rounded overflow-hidden flex flex-col items-center justify-center border border-[#ff0033]/30">
+            <div className="relative w-full h-[132px] sm:h-[142px] bg-gradient-to-br from-[#0c0a18] via-[#1a0b1e] to-[#0a0a0e] rounded overflow-hidden flex flex-col items-center justify-center border border-[#ff0033]/30">
               {/* Wallpaper Grid Lines */}
               <div className="absolute inset-0 bg-[radial-gradient(#ff0033_1px,transparent_1px)] [background-size:12px_12px] opacity-25" />
               
@@ -92,7 +95,7 @@ export default function LaptopView() {
           </div>
 
           {/* Laptop Base / Keyboard Chassis with Angle Perspective */}
-          <div className={`absolute -bottom-1 w-[340px] h-[34px] rounded-b-xl border-t shadow-[0_12px_28px_rgba(0,0,0,0.85)] flex flex-col justify-end px-4 pb-1 ${
+          <div className={`absolute -bottom-1 w-[96%] max-w-[340px] h-[34px] rounded-b-xl border-t shadow-[0_12px_28px_rgba(0,0,0,0.85)] flex flex-col justify-end px-4 pb-1 ${
             isLight 
               ? 'bg-gradient-to-r from-[#cbd5e1] via-[#f1f5f9] to-[#cbd5e1] border-slate-300' 
               : 'bg-gradient-to-r from-[#171722] via-[#242436] to-[#171722] border-[#3a3a4d]'
@@ -102,7 +105,7 @@ export default function LaptopView() {
               {Array.from({ length: 18 }).map((_, i) => (
                 <div 
                   key={i} 
-                  className="w-2.5 h-1.5 rounded-[1px] transition-colors duration-500"
+                  className="w-2 sm:w-2.5 h-1.5 rounded-[1px] transition-colors duration-500"
                   style={{
                     backgroundColor: i % 2 === 0 ? auraColor : '#00f0ff',
                     boxShadow: `0 0 4px ${i % 2 === 0 ? auraColor : '#00f0ff'}`
@@ -123,21 +126,24 @@ export default function LaptopView() {
 
           {/* Underglow on Table */}
           <div 
-            className="absolute -bottom-3 w-[360px] h-3 blur-md rounded-full transition-all duration-700 opacity-60"
+            className="absolute -bottom-3 w-full max-w-[360px] h-3 blur-md rounded-full transition-all duration-700 opacity-60"
             style={{ backgroundColor: auraColor }}
           />
         </div>
 
         {/* Laptop Title & Hardware Specs */}
-        <div className="mt-4 text-center">
-          <h2 className={`text-xl font-bold font-sans tracking-widest uppercase flex items-center justify-center gap-2 ${isLight ? 'text-gray-900' : 'text-white'}`}>
+        <div className="mt-4 text-center w-full max-w-full">
+          <h2
+            className={`font-bold font-sans tracking-widest uppercase flex items-center justify-center gap-2 ${isLight ? 'text-gray-900' : 'text-white'}`}
+            style={{ fontSize: 'clamp(1.05rem, 0.95rem + 0.6vw, 1.25rem)' }}
+          >
             <span className="text-rog-red font-display tracking-normal">///</span>
             {systemSpecs.modelName}
           </h2>
           
-          <div className={`mt-1 space-y-0.5 text-xs font-mono ${isLight ? 'text-gray-600' : 'text-gray-400'}`}>
-            <p className="truncate max-w-[340px]">{systemSpecs?.cpu?.model || 'Intel Core i9 Processor'}</p>
-            <p className="truncate max-w-[340px]">{systemSpecs?.gpu?.model || 'NVIDIA GeForce RTX GPU'}</p>
+          <div className={`mt-1 space-y-0.5 text-xs font-mono px-1 ${isLight ? 'text-gray-600' : 'text-gray-400'}`}>
+            <p className="truncate max-w-full">{systemSpecs?.cpu?.model || 'Intel Core i9 Processor'}</p>
+            <p className="truncate max-w-full">{systemSpecs?.gpu?.model || 'NVIDIA GeForce RTX GPU'}</p>
           </div>
 
           {/* System Settings Button */}
@@ -146,7 +152,7 @@ export default function LaptopView() {
               playUiClick();
               setActiveTab('settings');
             }}
-            className={`mt-3 inline-flex items-center space-x-2 px-8 py-1.5 border text-xs font-semibold uppercase tracking-wider rounded transition-all duration-200 group ${
+            className={`mt-3 min-h-[44px] inline-flex items-center space-x-2 px-7 py-2 border text-xs font-semibold uppercase tracking-wider rounded-lg transition-all duration-200 group ${
               isLight
                 ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 hover:border-rog-red text-gray-800'
                 : 'bg-[#171720] hover:bg-[#1f1f2c] border-[#2e2e42] hover:border-rog-red text-gray-200 hover:text-white'
@@ -172,7 +178,7 @@ export default function LaptopView() {
               playUiClick();
               setDevicesExpanded(!devicesExpanded);
             }}
-            className={`text-xs flex items-center space-x-1 transition-colors ${isLight ? 'text-gray-500 hover:text-gray-900' : 'text-gray-400 hover:text-white'}`}
+            className={`min-h-[44px] px-2 text-xs flex items-center space-x-1 transition-colors ${isLight ? 'text-gray-500 hover:text-gray-900' : 'text-gray-400 hover:text-white'}`}
           >
             <span>{devicesExpanded ? 'Collapse' : 'View All'}</span>
             {devicesExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -204,10 +210,11 @@ export default function LaptopView() {
                   const isConnected = device.status.includes('Connected');
 
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={device.id}
                       onClick={() => toggleDevice(device.id)}
-                      className={`p-2.5 rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-between ${
+                      className={`w-full text-left min-h-[54px] p-2.5 rounded-lg border transition-all duration-200 cursor-pointer flex items-center justify-between gap-2 ${
                         isConnected
                           ? (isLight 
                               ? 'bg-slate-50 border-slate-200 hover:border-rog-red/60 shadow-sm' 
@@ -235,7 +242,7 @@ export default function LaptopView() {
                         </div>
                       </div>
 
-                      <div className="flex items-center space-x-1.5">
+                      <div className="flex items-center space-x-1.5 flex-shrink-0">
                         {isConnected && (
                           <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]" />
                         )}
@@ -243,7 +250,7 @@ export default function LaptopView() {
                           {isConnected ? 'SYNC' : 'OFF'}
                         </span>
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>

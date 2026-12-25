@@ -28,7 +28,7 @@ function MainApp() {
 
   return (
     <div 
-      className={`min-h-screen ${isLight ? 'bg-[#f0f2f7] text-[#0f172a]' : 'bg-[#0a0a0c] text-white'} flex flex-col font-sans relative overflow-x-hidden transition-colors duration-300`}
+      className={`min-h-[100dvh] ${isLight ? 'bg-[#f0f2f7] text-[#0f172a]' : 'bg-[#0a0a0c] text-white'} flex flex-col font-sans relative overflow-x-clip transition-colors duration-300`}
       style={{
         '--rog-accent': currentModeConfig.accentColor,
         '--rog-glow': currentModeConfig.glowColor
@@ -39,7 +39,7 @@ function MainApp() {
       
       {/* Dynamic Ambient Glow shifted by Operating Mode & Aura Sync */}
       <div 
-        className={`fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] blur-[140px] ${isLight ? 'opacity-10' : 'opacity-20'} pointer-events-none transition-all duration-700 z-0`}
+        className={`fixed top-0 left-1/2 -translate-x-1/2 w-[min(800px,100vw)] h-[350px] blur-[140px] ${isLight ? 'opacity-10' : 'opacity-20'} pointer-events-none transition-all duration-700 z-0`}
         style={{
           backgroundColor: operatingMode === 'turbo' ? '#ff0033' : auraColor
         }}
@@ -48,12 +48,12 @@ function MainApp() {
       {/* Top Armoury Crate Header */}
       <Header />
 
-      {/* Main Layout: Left Sidebar + Content View */}
-      <div className="flex-1 flex overflow-hidden relative z-10">
+      {/* Main Layout: Left Sidebar (Desktop/Tablet) + Content View + Bottom Bar (Mobile) */}
+      <div className="flex-1 flex min-w-0 relative z-10">
         <Sidebar />
 
         {/* Dynamic Content Area */}
-        <main className="flex-1 overflow-y-auto h-[calc(100vh-40px)]">
+        <main className="flex-1 min-w-0 overflow-y-auto md:h-[calc(100dvh-48px)] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-6">
           {activeTab === 'home' && (
             <DashboardView onOpenManualModal={() => setIsManualModalOpen(true)} />
           )}

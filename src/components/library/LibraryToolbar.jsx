@@ -62,15 +62,15 @@ export default function LibraryToolbar() {
             playUiClick();
             setIsAddModalOpen(true);
           }}
-          className="inline-flex items-center justify-center space-x-2 px-5 py-2.5 bg-rog-red hover:bg-[#ff1a47] text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(255,0,51,0.5)] hover:shadow-[0_0_28px_rgba(255,0,51,0.8)] transition-all duration-200 active:scale-95 group"
+          className="min-h-[44px] inline-flex items-center justify-center space-x-2 px-5 py-2.5 bg-rog-red hover:bg-[#ff1a47] text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-[0_0_20px_rgba(255,0,51,0.5)] hover:shadow-[0_0_28px_rgba(255,0,51,0.8)] transition-all duration-200 active:scale-95 group"
         >
           <Plus className="w-4 h-4 transition-transform group-hover:rotate-90 duration-300" />
-          <span>+ Add New Game</span>
+          <span>Add New Game</span>
         </button>
       </div>
 
       {/* Filter Tabs (All Games, Recently Played, Favorites, Completed, Wishlist) */}
-      <div className="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none">
+      <div className="flex items-center space-x-2 overflow-x-auto rog-scroll-x pb-1">
         {statusTabs.map((tab) => {
           const isActive = statusFilter === tab.id;
           return (
@@ -80,7 +80,7 @@ export default function LibraryToolbar() {
                 playUiClick();
                 setStatusFilter(tab.id);
               }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 flex items-center space-x-2 ${
+              className={`min-h-[44px] sm:min-h-[36px] px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 flex items-center space-x-2 ${
                 isActive
                   ? (isLight 
                       ? 'bg-white text-gray-900 border-b-2 border-rog-red shadow-sm font-bold' 
@@ -109,11 +109,12 @@ export default function LibraryToolbar() {
         <div className="md:col-span-5 relative">
           <Search className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 ${isLight ? 'text-gray-500' : 'text-gray-400'}`} />
           <input
-            type="text"
+            type="search"
+            enterKeyHint="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search vault by title, developer, or tag..."
-            className={`w-full rounded-lg pl-9 pr-8 py-2 outline-none font-sans text-xs transition-colors ${
+            className={`w-full min-h-[44px] rounded-lg pl-9 pr-11 py-2 outline-none font-sans text-base md:text-xs transition-colors ${
               isLight 
                 ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900 placeholder-gray-400' 
                 : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-white placeholder-gray-500'
@@ -121,10 +122,12 @@ export default function LibraryToolbar() {
           />
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
-              className={`absolute right-2.5 top-1/2 -translate-y-1/2 ${isLight ? 'text-gray-400 hover:text-gray-700' : 'text-gray-400 hover:text-white'}`}
+              aria-label="Clear search"
+              className={`absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center ${isLight ? 'text-gray-400 hover:text-gray-700' : 'text-gray-400 hover:text-white'}`}
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           )}
         </div>
@@ -132,12 +135,13 @@ export default function LibraryToolbar() {
         {/* Genre Selector */}
         <div className="md:col-span-3">
           <select
+            aria-label="Filter by genre"
             value={selectedGenre}
             onChange={(e) => {
               playUiClick();
               setSelectedGenre(e.target.value);
             }}
-            className={`w-full rounded-lg px-3 py-2 outline-none cursor-pointer text-xs ${
+            className={`w-full min-h-[44px] rounded-lg px-3 py-2 outline-none cursor-pointer text-base md:text-xs ${
               isLight 
                 ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900' 
                 : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-gray-200'
@@ -152,46 +156,50 @@ export default function LibraryToolbar() {
         </div>
 
         {/* Platform Selector */}
-        <div className="md:col-span-2">
-          <select
-            value={selectedPlatform}
-            onChange={(e) => {
-              playUiClick();
-              setSelectedPlatform(e.target.value);
-            }}
-            className={`w-full rounded-lg px-3 py-2 outline-none cursor-pointer text-xs ${
-              isLight 
-                ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900' 
-                : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-gray-200'
-            }`}
-          >
-            {PLATFORMS.map((p) => (
-              <option key={p} value={p} className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className="grid grid-cols-2 md:contents gap-3">
+          <div className="md:col-span-2">
+            <select
+              aria-label="Filter by platform"
+              value={selectedPlatform}
+              onChange={(e) => {
+                playUiClick();
+                setSelectedPlatform(e.target.value);
+              }}
+              className={`w-full min-h-[44px] rounded-lg px-3 py-2 outline-none cursor-pointer text-base md:text-xs ${
+                isLight 
+                  ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900' 
+                  : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-gray-200'
+              }`}
+            >
+              {PLATFORMS.map((p) => (
+                <option key={p} value={p} className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        {/* Sort Selector */}
-        <div className="md:col-span-2">
-          <select
-            value={sortBy}
-            onChange={(e) => {
-              playUiClick();
-              setSortBy(e.target.value);
-            }}
-            className={`w-full rounded-lg px-3 py-2 outline-none cursor-pointer text-xs ${
-              isLight 
-                ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900' 
-                : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-gray-200'
-            }`}
-          >
-            <option value="hoursPlayed" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Most Played</option>
-            <option value="lastPlayed" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Recently Played</option>
-            <option value="title" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Title (A-Z)</option>
-            <option value="rating" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Top Rated</option>
-          </select>
+          {/* Sort Selector */}
+          <div className="md:col-span-2">
+            <select
+              aria-label="Sort library"
+              value={sortBy}
+              onChange={(e) => {
+                playUiClick();
+                setSortBy(e.target.value);
+              }}
+              className={`w-full min-h-[44px] rounded-lg px-3 py-2 outline-none cursor-pointer text-base md:text-xs ${
+                isLight 
+                  ? 'bg-slate-50 border border-slate-300 focus:border-rog-red text-gray-900' 
+                  : 'bg-[#161622] border border-[#262638] focus:border-rog-red text-gray-200'
+              }`}
+            >
+              <option value="hoursPlayed" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Most Played</option>
+              <option value="lastPlayed" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Recently Played</option>
+              <option value="title" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Title (A-Z)</option>
+              <option value="rating" className={isLight ? 'bg-white text-gray-900' : 'bg-[#121218] text-white'}>Top Rated</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>

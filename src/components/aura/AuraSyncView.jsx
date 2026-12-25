@@ -75,7 +75,7 @@ export default function AuraSyncView() {
                       playUiClick();
                       setAuraEffect(effect.id);
                     }}
-                    className={`p-3.5 rounded-xl border text-left transition-all duration-200 flex flex-col justify-between space-y-2 ${
+                    className={`min-h-[64px] p-3.5 rounded-xl border text-left transition-all duration-200 flex flex-col justify-between space-y-2 ${
                       isActive
                         ? 'bg-[#181826] border-rog-red shadow-[0_0_15px_rgba(255,0,51,0.3)] text-white'
                         : 'bg-[#12121a] border-[#222232] text-gray-400 hover:text-gray-200 hover:bg-[#161622]'
@@ -115,7 +115,7 @@ export default function AuraSyncView() {
                       playUiClick();
                       setAuraColor(item.hex);
                     }}
-                    className={`p-3 rounded-xl border flex flex-col items-center justify-center space-y-2 transition-all ${
+                    className={`min-h-[76px] p-3 rounded-xl border flex flex-col items-center justify-center space-y-2 transition-all ${
                       isSelected
                         ? 'border-white bg-[#1a1a28] shadow-[0_0_15px_rgba(255,255,255,0.2)]'
                         : 'border-[#222232] bg-[#12121a] hover:border-gray-500'
@@ -147,11 +147,12 @@ export default function AuraSyncView() {
               </div>
               <input
                 type="range"
+                aria-label="LED Brightness"
                 min="10"
                 max="100"
                 value={auraBrightness}
                 onChange={(e) => setAuraBrightness(Number(e.target.value))}
-                className="w-full accent-rog-red cursor-pointer"
+                className="w-full h-8 accent-rog-red cursor-pointer"
               />
             </div>
           </div>

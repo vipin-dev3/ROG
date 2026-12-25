@@ -15,7 +15,7 @@ export default function PlaceholderCard({ slot, isPrimaryAdd = false }) {
     return (
       <div
         onClick={handleClick}
-        className="group relative bg-[#101016]/60 border-2 border-dashed border-[#2f2f45] hover:border-rog-red rounded-xl p-6 cursor-pointer transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,0,51,0.4)] flex flex-col items-center justify-center text-center aspect-[16/10] sm:aspect-auto min-h-[280px]"
+        className="group relative bg-[#101016]/60 border-2 border-dashed border-[#2f2f45] hover:border-rog-red rounded-xl p-6 cursor-pointer transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,0,51,0.4)] flex flex-col items-center justify-center text-center min-h-[220px] sm:min-h-[280px]"
       >
         {/* Corner Tech Brackets */}
         <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-gray-600 group-hover:border-rog-red transition-colors" />
@@ -52,7 +52,7 @@ export default function PlaceholderCard({ slot, isPrimaryAdd = false }) {
   return (
     <div
       onClick={handleClick}
-      className="group relative bg-[#0e0e14]/40 border border-[#1b1b26] hover:border-rog-red/60 rounded-xl p-5 cursor-pointer transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,51,0.25)] flex flex-col justify-between min-h-[280px]"
+      className="group relative bg-[#0e0e14]/40 border border-[#1b1b26] hover:border-rog-red/60 rounded-xl p-5 cursor-pointer transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,51,0.25)] flex flex-col justify-between min-h-[220px] sm:min-h-[280px]"
     >
       {/* Top Header of empty slot */}
       <div className="flex items-center justify-between">

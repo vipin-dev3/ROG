@@ -21,13 +21,13 @@ export default function ManualModeModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm select-none">
-      <div className="relative w-full max-w-xl bg-[#111118] border border-[#2b2b3f] rounded-2xl shadow-[0_0_50px_rgba(255,170,0,0.3)] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm select-none">
+      <div className="relative w-full max-w-xl bg-[#111118] border border-[#2b2b3f] rounded-t-2xl sm:rounded-2xl shadow-[0_0_50px_rgba(255,170,0,0.3)] overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1f1f2e] bg-[#161624]">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#1f1f2e] bg-[#161624] flex-shrink-0">
           <div className="flex items-center space-x-2">
             <span className="w-1.5 h-4 bg-amber-500 transform -skew-x-[20deg]" />
-            <h2 className="text-base font-bold font-sans tracking-wide text-white uppercase">
+            <h2 className="text-sm sm:text-base font-bold font-sans tracking-wide text-white uppercase">
               MANUAL POWER & FAN TUNING // ARMOURY CRATE
             </h2>
           </div>
@@ -37,14 +37,15 @@ export default function ManualModeModal({ isOpen, onClose }) {
               playUiClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-amber-600 transition-colors"
+            aria-label="Close modal"
+            className="min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-amber-600 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-5 text-xs font-mono">
+        <div className="p-4 sm:p-6 space-y-5 text-xs font-mono overflow-y-auto flex-1">
           {/* CPU Power Limits */}
           <div className="bg-[#151520] p-4 rounded-xl border border-[#222232] space-y-3">
             <div className="flex items-center space-x-2 text-white font-sans font-bold">
@@ -135,7 +136,7 @@ export default function ManualModeModal({ isOpen, onClose }) {
                   key={prof}
                   type="button"
                   onClick={() => { playUiClick(); setFanProfile(prof); }}
-                  className={`py-2 rounded-lg text-center font-mono transition-all ${
+                  className={`min-h-[44px] py-2 rounded-lg text-center font-mono transition-all ${
                     fanProfile === prof
                       ? 'bg-amber-500 text-black font-bold shadow-[0_0_12px_rgba(255,170,0,0.5)]'
                       : 'bg-[#1b1b28] text-gray-300 hover:bg-[#252538]'
@@ -148,18 +149,18 @@ export default function ManualModeModal({ isOpen, onClose }) {
           </div>
 
           {/* Action buttons */}
-          <div className="flex items-center justify-end space-x-3 pt-2">
+          <div className="flex items-center justify-end space-x-3 pt-2 pb-[env(safe-area-inset-bottom)]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-[#191924] hover:bg-[#222232] text-gray-300 rounded-lg"
+              className="min-h-[44px] px-4 py-2 bg-[#191924] hover:bg-[#222232] text-gray-300 rounded-lg"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleApply}
-              className="px-6 py-2 bg-amber-500 hover:bg-amber-400 text-black font-bold uppercase rounded-lg shadow-[0_0_15px_rgba(255,170,0,0.6)] flex items-center space-x-1.5"
+              className="min-h-[44px] px-6 py-2 bg-amber-500 hover:bg-amber-400 text-black font-bold uppercase rounded-lg shadow-[0_0_15px_rgba(255,170,0,0.6)] flex items-center space-x-1.5"
             >
               <Check className="w-4 h-4" />
               <span>Apply & Switch to Manual</span>

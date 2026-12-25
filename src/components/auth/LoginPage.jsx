@@ -45,7 +45,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07070a] text-white flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden select-none">
+    <div
+      className="min-h-[100dvh] bg-[#07070a] text-white flex flex-col justify-center items-center px-4 py-6 relative overflow-x-clip select-none"
+      style={{
+        paddingTop: 'calc(1.5rem + env(safe-area-inset-top))',
+        paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
+        paddingLeft: 'calc(1rem + env(safe-area-inset-left))',
+        paddingRight: 'calc(1rem + env(safe-area-inset-right))'
+      }}
+    >
       {/* Background Cyber Mesh, Scanline & Ambient ROG Glow */}
       <div className="absolute inset-0 bg-rog-mesh opacity-90 pointer-events-none" />
       <div className="absolute inset-0 scanline-overlay opacity-30 pointer-events-none" />
@@ -77,7 +85,10 @@ export default function LoginPage() {
             <RogVLogo className="w-14 h-14 animate-pulse-subtle" glow={true} />
           </div>
 
-          <h1 className="text-2xl font-bold font-sans tracking-widest text-white uppercase flex items-center justify-center gap-2">
+          <h1
+            className="font-bold font-sans tracking-widest text-white uppercase flex items-center justify-center gap-2"
+            style={{ fontSize: 'clamp(1.25rem, 1.05rem + 1vw, 1.5rem)' }}
+          >
             <span className="text-rog-red font-display">///</span>
             ARMOURY GATEWAY
           </h1>
@@ -112,13 +123,17 @@ export default function LoginPage() {
             </label>
             <div className="relative">
               <input
+                id="login-username"
                 type="text"
                 required
+                autoComplete="username"
+                autoCapitalize="none"
+                autoCorrect="off"
                 value={username}
                 onChange={(e) => { setUsername(e.target.value); setError(''); }}
                 placeholder="Enter identifier..."
                 disabled={isLoading || isSuccess}
-                className="w-full bg-[#161622] border border-[#28283a] focus:border-rog-red focus:ring-1 focus:ring-rog-red text-sm text-white placeholder-gray-500 rounded-lg pl-3.5 pr-4 py-2.5 outline-none font-sans transition-all disabled:opacity-50"
+                className="w-full min-h-[46px] bg-[#161622] border border-[#28283a] focus:border-rog-red focus:ring-1 focus:ring-rog-red text-base sm:text-sm text-white placeholder-gray-500 rounded-lg pl-3.5 pr-4 py-2.5 outline-none font-sans transition-all disabled:opacity-50"
               />
             </div>
           </div>
@@ -131,18 +146,21 @@ export default function LoginPage() {
             </label>
             <div className="relative">
               <input
+                id="login-password"
                 type={showPassword ? 'text' : 'password'}
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); setError(''); }}
                 placeholder="Enter passcode..."
                 disabled={isLoading || isSuccess}
-                className="w-full bg-[#161622] border border-[#28283a] focus:border-rog-red focus:ring-1 focus:ring-rog-red text-sm text-white placeholder-gray-500 rounded-lg pl-3.5 pr-10 py-2.5 outline-none font-mono transition-all disabled:opacity-50"
+                className="w-full min-h-[46px] bg-[#161622] border border-[#28283a] focus:border-rog-red focus:ring-1 focus:ring-rog-red text-base sm:text-sm text-white placeholder-gray-500 rounded-lg pl-3.5 pr-12 py-2.5 outline-none font-mono transition-all disabled:opacity-50"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                aria-label={showPassword ? 'Hide passcode' : 'Show passcode'}
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-white transition-colors"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -150,13 +168,13 @@ export default function LoginPage() {
           </div>
 
           {/* Remember Me Option */}
-          <div className="flex items-center justify-between pt-1 text-xs font-mono text-gray-400">
-            <label className="flex items-center space-x-2 cursor-pointer select-none">
+          <div className="flex items-center justify-between text-xs font-mono text-gray-400">
+            <label className="flex items-center space-x-2.5 min-h-[44px] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded bg-[#1a1a26] border-gray-700 text-rog-red focus:ring-rog-red accent-rog-red cursor-pointer"
+                className="w-4 h-4 rounded bg-[#1a1a26] border-gray-700 text-rog-red focus:ring-rog-red accent-rog-red cursor-pointer"
               />
               <span>Remember Clearance Session</span>
             </label>
@@ -166,7 +184,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading || isSuccess}
-            className={`w-full py-3 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition-all duration-300 shadow-[0_0_20px_rgba(255,0,51,0.5)] active:scale-98 ${
+            className={`w-full min-h-[48px] py-3 rounded-lg font-bold text-xs uppercase tracking-widest flex items-center justify-center space-x-2 transition-all duration-300 shadow-[0_0_20px_rgba(255,0,51,0.5)] active:scale-98 ${
               isSuccess
                 ? 'bg-emerald-600 text-white shadow-[0_0_25px_rgba(16,185,129,0.7)]'
                 : 'bg-rog-red hover:bg-[#ff1a47] text-white hover:shadow-[0_0_30px_rgba(255,0,51,0.8)]'

@@ -207,39 +207,39 @@ export default function ProfileView() {
       </div>
 
       {/* Top 5 Futuristic KPI Metric Badges */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 tabular-nums">
         {/* Metric 1: Total Power Output */}
-        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-3 transition-all hover:border-[#00e5a3]/60 ${
+        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-2.5 sm:space-x-3 transition-all hover:border-[#00e5a3]/60 ${
           isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101522]/90 border-[#1c263a]'
         }`}>
-          <div className="w-10 h-10 rounded-lg bg-[#00e5a3]/15 border border-[#00e5a3]/40 flex items-center justify-center text-[#00e5a3] shadow-[0_0_12px_rgba(0,229,163,0.3)]">
-            <Zap className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#00e5a3]/15 border border-[#00e5a3]/40 flex items-center justify-center text-[#00e5a3] shadow-[0_0_12px_rgba(0,229,163,0.3)] flex-shrink-0">
+            <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
+          <div className="min-w-0 overflow-hidden">
+            <div className="text-[10px] sm:text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
               <span>Grid Output</span>
               <span className="text-[9px] text-[#00e5a3] font-bold">●</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
-              <span className={isLight ? 'text-gray-900' : 'text-white'}>1,054,792</span>
+            <div className="text-base sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
+              <span className={`truncate ${isLight ? 'text-gray-900' : 'text-white'}`}>1,054,792</span>
               <span className="text-[10px] text-gray-400 font-normal">W</span>
             </div>
           </div>
         </div>
 
         {/* Metric 2: Peak Frequency Vector */}
-        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-3 transition-all hover:border-[#00f0ff]/60 ${
+        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-2.5 sm:space-x-3 transition-all hover:border-[#00f0ff]/60 ${
           isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101522]/90 border-[#1c263a]'
         }`}>
-          <div className="w-10 h-10 rounded-lg bg-[#00f0ff]/15 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.3)]">
-            <Cpu className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#00f0ff]/15 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.3)] flex-shrink-0">
+            <Cpu className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
+          <div className="min-w-0 overflow-hidden">
+            <div className="text-[10px] sm:text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
               <span>Peak Vector</span>
               <span className="text-[9px] text-[#00f0ff] font-bold">●</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
+            <div className="text-base sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
               <span className={isLight ? 'text-gray-900' : 'text-white'}>{telemetry.cpuClock || 4792}</span>
               <span className="text-[10px] text-gray-400 font-normal">MHz</span>
             </div>
@@ -247,18 +247,18 @@ export default function ProfileView() {
         </div>
 
         {/* Metric 3: Bus Data Throughput */}
-        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-3 transition-all hover:border-[#38bdf8]/60 ${
+        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-2.5 sm:space-x-3 transition-all hover:border-[#38bdf8]/60 ${
           isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101522]/90 border-[#1c263a]'
         }`}>
-          <div className="w-10 h-10 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.3)]">
-            <Database className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#38bdf8]/15 border border-[#38bdf8]/40 flex items-center justify-center text-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.3)] flex-shrink-0">
+            <Database className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
+          <div className="min-w-0 overflow-hidden">
+            <div className="text-[10px] sm:text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
               <span>Memory Bus</span>
               <span className="text-[9px] text-[#38bdf8] font-bold">●</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
+            <div className="text-base sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
               <span className={isLight ? 'text-gray-900' : 'text-white'}>4,792</span>
               <span className="text-[10px] text-gray-400 font-normal">MB/s</span>
             </div>
@@ -266,18 +266,18 @@ export default function ProfileView() {
         </div>
 
         {/* Metric 4: Thermal Dissipation Flux */}
-        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-3 transition-all hover:border-[#10b981]/60 ${
+        <div className={`p-3 sm:p-3.5 rounded-xl border flex items-center space-x-2.5 sm:space-x-3 transition-all hover:border-[#10b981]/60 ${
           isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101522]/90 border-[#1c263a]'
         }`}>
-          <div className="w-10 h-10 rounded-lg bg-[#10b981]/15 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] shadow-[0_0_12px_rgba(16,185,129,0.3)]">
-            <Flame className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#10b981]/15 border border-[#10b981]/40 flex items-center justify-center text-[#10b981] shadow-[0_0_12px_rgba(16,185,129,0.3)] flex-shrink-0">
+            <Flame className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
+          <div className="min-w-0 overflow-hidden">
+            <div className="text-[10px] sm:text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
               <span>Thermal Flux</span>
               <span className="text-[9px] text-[#10b981] font-bold">●</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
+            <div className="text-base sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
               <span className={isLight ? 'text-gray-900' : 'text-white'}>792</span>
               <span className="text-[10px] text-gray-400 font-normal">BTU/h</span>
             </div>
@@ -285,19 +285,19 @@ export default function ProfileView() {
         </div>
 
         {/* Metric 5: Compute Operations Matrix */}
-        <div className={`col-span-2 sm:col-span-1 p-3 sm:p-3.5 rounded-xl border flex items-center space-x-3 transition-all hover:border-[#00f0ff]/60 ${
+        <div className={`col-span-2 sm:col-span-2 lg:col-span-1 p-3 sm:p-3.5 rounded-xl border flex items-center space-x-2.5 sm:space-x-3 transition-all hover:border-[#00f0ff]/60 ${
           isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101522]/90 border-[#1c263a]'
         }`}>
-          <div className="w-10 h-10 rounded-lg bg-[#00f0ff]/15 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.3)]">
-            <Gauge className="w-5 h-5" />
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#00f0ff]/15 border border-[#00f0ff]/40 flex items-center justify-center text-[#00f0ff] shadow-[0_0_12px_rgba(0,240,255,0.3)] flex-shrink-0">
+            <Gauge className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <div className="overflow-hidden">
-            <div className="text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
+          <div className="min-w-0 overflow-hidden">
+            <div className="text-[10px] sm:text-[11px] font-mono text-gray-400 uppercase tracking-wider truncate flex items-center gap-1">
               <span>Ops Matrix</span>
               <span className="text-[9px] text-[#00f0ff] font-bold">●</span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
-              <span className={isLight ? 'text-gray-900' : 'text-white'}>43,054,792</span>
+            <div className="text-base sm:text-xl font-bold font-mono tracking-tight text-white flex items-baseline gap-1">
+              <span className={`truncate ${isLight ? 'text-gray-900' : 'text-white'}`}>43,054,792</span>
               <span className="text-[10px] text-gray-400 font-normal">TFLOPS</span>
             </div>
           </div>
@@ -330,7 +330,7 @@ export default function ProfileView() {
                   playUiClick();
                   setShowHudOverlays(!showHudOverlays);
                 }}
-                className={`px-2 py-1 rounded flex items-center space-x-1.5 border transition-colors ${
+                className={`min-h-[40px] sm:min-h-[30px] px-2.5 py-1 rounded flex items-center space-x-1.5 border transition-colors ${
                   showHudOverlays 
                     ? 'bg-[#00f0ff]/15 border-[#00f0ff]/40 text-[#00f0ff]' 
                     : 'bg-[#141b2a] border-[#1e2a3e] text-gray-400 hover:text-white'
@@ -397,8 +397,8 @@ export default function ProfileView() {
                       </span>
                     </div>
 
-                    {/* Holographic Callout HUD Tooltip Card */}
-                    <div className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 sm:w-64 p-2.5 rounded-lg border backdrop-blur-md shadow-2xl transition-all duration-300 pointer-events-none font-mono ${
+                    {/* Desktop Holographic Callout HUD Tooltip Card (hidden on mobile to prevent edge clipping) */}
+                    <div className={`hidden md:block absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2.5 rounded-lg border backdrop-blur-md shadow-2xl transition-all duration-300 pointer-events-none font-mono ${
                       isSelected 
                         ? 'opacity-100 scale-100' 
                         : 'opacity-0 scale-95 group-hover/marker:opacity-100 group-hover/marker:scale-100'
@@ -454,15 +454,47 @@ export default function ProfileView() {
             </div>
           </div>
 
+          {/* Mobile Stacked Inspector Card (replaces floating popover on < md screens) */}
+          {(() => {
+            const mobileDistrict = districts.find(d => d.id === activeDistrict);
+            if (!mobileDistrict) return null;
+            return (
+              <div
+                className="md:hidden relative z-10 mb-3 p-3.5 rounded-xl border font-mono space-y-1.5"
+                style={{
+                  backgroundColor: isLight ? '#f8fafc' : 'rgba(9, 14, 24, 0.96)',
+                  borderColor: mobileDistrict.color
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: mobileDistrict.color }} />
+                    <span className={`text-xs font-bold uppercase truncate ${isLight ? 'text-gray-900' : 'text-white'}`}>
+                      {mobileDistrict.name}
+                    </span>
+                  </div>
+                  <span className="text-[10px] px-2 py-0.5 rounded font-bold flex-shrink-0" style={{ backgroundColor: `${mobileDistrict.color}25`, color: mobileDistrict.color }}>
+                    {mobileDistrict.badge}
+                  </span>
+                </div>
+                <p className={`text-[11px] ${isLight ? 'text-gray-600' : 'text-gray-300'}`}>{mobileDistrict.details.spec}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className={`font-bold ${isLight ? 'text-gray-900' : 'text-white'}`}>{mobileDistrict.details.metric1}</span>
+                  <span style={{ color: mobileDistrict.color }}>{mobileDistrict.details.metric2}</span>
+                </div>
+              </div>
+            );
+          })()}
+
           {/* Interactive District Selector Buttons below the 3D City */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#1b2538]">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#1b2538]">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap rog-scroll-x pb-1 sm:pb-0">
               <button
                 onClick={() => {
                   playUiClick();
                   setActiveDistrict('all');
                 }}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center space-x-1.5 transition-all ${
+                className={`min-h-[44px] sm:min-h-[34px] shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center space-x-1.5 transition-all ${
                   activeDistrict === 'all'
                     ? 'bg-[#00f0ff]/20 text-[#00f0ff] border border-[#00f0ff]/60 shadow-[0_0_12px_rgba(0,240,255,0.3)]'
                     : (isLight 
@@ -484,7 +516,7 @@ export default function ProfileView() {
                       playUiClick();
                       setActiveDistrict(d.id);
                     }}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center space-x-1.5 transition-all ${
+                    className={`min-h-[44px] sm:min-h-[34px] shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center space-x-1.5 transition-all ${
                       isSelected
                         ? 'border shadow-md'
                         : (isLight 

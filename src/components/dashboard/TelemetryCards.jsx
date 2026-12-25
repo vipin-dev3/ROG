@@ -15,7 +15,7 @@ export default function TelemetryCards() {
   const titleColor = isLight ? 'text-gray-900' : 'text-white';
   const dividerColor = isLight ? 'border-slate-100' : 'border-[#181824]';
   const labelColor = isLight ? 'text-gray-500' : 'text-gray-400';
-  const valColor = isLight ? 'text-gray-900 font-semibold' : 'text-gray-200';
+  const valColor = `${isLight ? 'text-gray-900 font-semibold' : 'text-gray-200'} tabular-nums`;
   const trackBg = isLight ? 'bg-slate-100' : 'bg-[#181822]';
 
   return (
@@ -29,7 +29,7 @@ export default function TelemetryCards() {
       {/* 2x2 Grid matching the screenshot */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         {/* ================= GPU CARD ================= */}
-        <div className={`${cardBg} rounded-xl p-4 flex flex-col justify-between transition-all`}>
+        <div className={`${cardBg} border rounded-xl p-4 flex flex-col justify-between transition-all`}>
           <div>
             <div className={`flex items-center justify-between border-b ${dividerColor} pb-2 mb-3`}>
               <h3 className={`text-xl font-bold font-sans tracking-wide ${titleColor}`}>GPU</h3>
@@ -94,7 +94,7 @@ export default function TelemetryCards() {
         </div>
 
         {/* ================= CPU CARD ================= */}
-        <div className={`${cardBg} rounded-xl p-4 flex flex-col justify-between transition-all`}>
+        <div className={`${cardBg} border rounded-xl p-4 flex flex-col justify-between transition-all`}>
           <div>
             <div className={`flex items-center justify-between border-b ${dividerColor} pb-2 mb-3`}>
               <h3 className={`text-xl font-bold font-sans tracking-wide ${titleColor}`}>CPU</h3>
@@ -151,7 +151,7 @@ export default function TelemetryCards() {
         </div>
 
         {/* ================= FAN CARD ================= */}
-        <div className={`${cardBg} rounded-xl p-4 flex flex-col justify-between transition-all`}>
+        <div className={`${cardBg} border rounded-xl p-4 flex flex-col justify-between transition-all`}>
           <div>
             <div className={`flex items-center justify-between border-b ${dividerColor} pb-2 mb-3`}>
               <h3 className={`text-xl font-bold font-sans tracking-wide ${titleColor}`}>Fan</h3>
@@ -202,7 +202,7 @@ export default function TelemetryCards() {
         </div>
 
         {/* ================= MEMORY CARD ================= */}
-        <div className={`${cardBg} rounded-xl p-4 flex flex-col justify-between transition-all`}>
+        <div className={`${cardBg} border rounded-xl p-4 flex flex-col justify-between transition-all`}>
           <div>
             <div className={`flex items-center justify-between border-b ${dividerColor} pb-2 mb-3`}>
               <h3 className={`text-xl font-bold font-sans tracking-wide ${titleColor}`}>Memory</h3>

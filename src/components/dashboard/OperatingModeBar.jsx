@@ -26,7 +26,7 @@ export default function OperatingModeBar({ onOpenManualModal }) {
   return (
     <div className="flex flex-col space-y-2.5 select-none pt-2">
       {/* Header: /// Operating Mode with [Edit Manual Mode] button */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <div className={`flex items-center text-sm font-bold tracking-wide ${isLight ? 'text-gray-900' : 'text-gray-200'}`}>
           <RogSlashes count={3} />
           <span>Operating Mode</span>
@@ -37,19 +37,21 @@ export default function OperatingModeBar({ onOpenManualModal }) {
             playUiClick();
             if (onOpenManualModal) onOpenManualModal();
           }}
-          className={`px-2.5 py-1 text-[11px] font-mono rounded transition-all duration-200 flex items-center space-x-1 ${
+          className={`min-h-[44px] sm:min-h-[34px] px-3 py-1.5 text-[11px] font-mono rounded-lg transition-all duration-200 flex items-center space-x-1.5 ${
             isLight 
               ? 'text-gray-700 hover:text-gray-900 bg-slate-100 hover:bg-slate-200 border border-slate-300' 
               : 'text-gray-300 hover:text-white bg-[#14141c] hover:bg-[#1c1c28] border border-[#2b2b3a] hover:border-rog-red/80'
           }`}
         >
-          <Sliders className="w-3 h-3 text-rog-red" />
+          <Sliders className="w-3.5 h-3.5 text-rog-red" />
           <span>Edit Manual Mode</span>
         </button>
       </div>
 
-      {/* Modes Bar Container matching the screenshot */}
-      <div className="bg-[#101016]/95 border border-[#1e1e2c] rounded-xl p-1.5 flex items-center justify-between">
+      {/* Modes Bar Container (Horizontally scrollable on narrow phones, equal flex columns on >= sm) */}
+      <div className={`border rounded-xl p-1.5 flex items-center justify-between gap-1 overflow-x-auto rog-scroll-x ${
+        isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#101016]/95 border-[#1e1e2c]'
+      }`}>
         {operatingModes.map((mode) => {
           const isActive = operatingMode === mode.id;
           const Icon = iconMap[mode.icon] || LayoutGrid;
@@ -58,9 +60,9 @@ export default function OperatingModeBar({ onOpenManualModal }) {
             <button
               key={mode.id}
               onClick={() => setOperatingMode(mode.id)}
-              className={`relative flex-1 py-3 px-2 flex flex-col items-center justify-center space-y-1.5 transition-all duration-200 rounded-lg group ${
+              className={`relative min-w-[72px] sm:min-w-0 flex-1 shrink-0 min-h-[60px] py-2.5 px-2 flex flex-col items-center justify-center space-y-1.5 transition-all duration-200 rounded-lg group ${
                 isActive
-                  ? (isLight ? 'text-gray-900 font-bold' : 'text-white')
+                  ? (isLight ? 'text-gray-900 font-bold bg-slate-50' : 'text-white')
                   : (isLight ? 'text-gray-500 hover:text-gray-900 hover:bg-slate-100' : 'text-gray-400 hover:text-gray-200 hover:bg-[#161622]/60')
               }`}
             >
@@ -96,9 +98,9 @@ export default function OperatingModeBar({ onOpenManualModal }) {
       </div>
 
       {/* Active Mode Quick Status Description */}
-      <div className={`flex items-center justify-between px-2 text-[11px] font-mono ${isLight ? 'text-gray-600' : 'text-gray-400'}`}>
+      <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-2 text-[11px] font-mono ${isLight ? 'text-gray-600' : 'text-gray-400'}`}>
         <span className={isLight ? 'text-gray-800 font-bold' : 'text-gray-500'}>PROFILE:</span>
-        <span className={`${isLight ? 'text-gray-700 font-medium' : 'text-gray-300'} truncate max-w-[420px]`}>
+        <span className={`${isLight ? 'text-gray-700 font-medium' : 'text-gray-300'} line-clamp-2 sm:truncate sm:max-w-[420px]`}>
           {currentModeConfig.description}
         </span>
       </div>

@@ -67,7 +67,8 @@ function GameLaunchOverlayContent({ activeLaunchingGame, setActiveLaunchingGame,
         {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1f1f2e] transition-colors"
+          aria-label="Close launch overlay"
+          className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-gray-400 hover:text-white p-2 rounded-lg hover:bg-[#1f1f2e] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>

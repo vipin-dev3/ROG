@@ -192,7 +192,7 @@ export default function TelemetryView() {
               playUiClick();
               setIsPaused(!isPaused);
             }}
-            className={`flex items-center space-x-1.5 text-xs font-mono font-bold px-3 py-1.5 rounded-lg border transition-colors ${
+            className={`min-h-[44px] sm:min-h-[36px] flex items-center space-x-1.5 text-xs font-mono font-bold px-3.5 py-2 rounded-lg border transition-colors ${
               isLight
                 ? 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'
                 : 'bg-[#14141e] border-[#252536] text-gray-300 hover:text-white hover:border-gray-600'
@@ -203,7 +203,7 @@ export default function TelemetryView() {
           </button>
 
           <div
-            className={`flex items-center space-x-2 text-xs font-mono font-bold px-3 py-1.5 rounded-lg border ${
+            className={`min-h-[44px] sm:min-h-[36px] flex items-center space-x-2 text-xs font-mono font-bold px-3 py-2 rounded-lg border ${
               isPaused
                 ? (isLight ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-amber-500/10 border-amber-500/30 text-amber-400')
                 : (isLight ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400')
@@ -333,7 +333,7 @@ export default function TelemetryView() {
                   playUiClick();
                   setChartMode('wave');
                 }}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all ${
+                className={`min-h-[44px] sm:min-h-[32px] px-3 py-1.5 rounded-md text-xs sm:text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all ${
                   chartMode === 'wave'
                     ? 'bg-rog-red text-white shadow-sm'
                     : `${mutedText} hover:opacity-80`
@@ -347,7 +347,7 @@ export default function TelemetryView() {
                   playUiClick();
                   setChartMode('bars');
                 }}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all ${
+                className={`min-h-[44px] sm:min-h-[32px] px-3 py-1.5 rounded-md text-xs sm:text-[11px] font-mono font-bold flex items-center gap-1.5 transition-all ${
                   chartMode === 'bars'
                     ? 'bg-rog-red text-white shadow-sm'
                     : `${mutedText} hover:opacity-80`
@@ -362,7 +362,7 @@ export default function TelemetryView() {
 
         {/* Chart Canvas */}
         <div
-          className={`relative h-60 w-full rounded-xl border p-4 pl-11 pb-7 overflow-hidden transition-colors ${insetSurface}`}
+          className={`relative h-56 sm:h-60 w-full rounded-xl border p-3 sm:p-4 pl-10 sm:pl-11 pb-7 overflow-hidden transition-colors tabular-nums ${insetSurface}`}
           onMouseLeave={() => setHoverIdx(null)}
         >
           {/* Y-Axis Labels & Horizontal Reference Grid */}
@@ -442,13 +442,14 @@ export default function TelemetryView() {
                 })()}
               </svg>
 
-              {/* Invisible interactive scrub columns */}
+              {/* Invisible interactive scrub columns (tap or hover) */}
               <div className="absolute inset-0 flex z-10">
                 {history.map((pt, idx) => (
                   <div
                     key={pt.id}
                     className="flex-1 h-full cursor-crosshair"
                     onMouseEnter={() => setHoverIdx(idx)}
+                    onClick={() => setHoverIdx(idx)}
                   />
                 ))}
               </div>
@@ -462,6 +463,7 @@ export default function TelemetryView() {
                   <div
                     key={point.id}
                     onMouseEnter={() => setHoverIdx(idx)}
+                    onClick={() => setHoverIdx(idx)}
                     className={`flex-1 h-full flex items-end justify-center gap-0.5 px-0.5 rounded-t transition-colors cursor-crosshair ${
                       isHovered ? (isLight ? 'bg-slate-200/60' : 'bg-white/5') : ''
                     }`}

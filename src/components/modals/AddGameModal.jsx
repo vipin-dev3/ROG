@@ -83,13 +83,13 @@ export default function AddGameModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm select-none">
-      <div className="relative w-full max-w-2xl bg-[#121218] border border-[#2b2b3e] rounded-2xl shadow-[0_0_40px_rgba(255,0,51,0.3)] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm select-none">
+      <div className="relative w-full max-w-2xl bg-[#121218] border border-[#2b2b3e] rounded-t-2xl sm:rounded-2xl shadow-[0_0_40px_rgba(255,0,51,0.3)] overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1f1f2e] bg-[#161622]">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#1f1f2e] bg-[#161622] flex-shrink-0">
           <div className="flex items-center space-x-2">
             <span className="w-1.5 h-4 bg-rog-red transform -skew-x-[20deg]" />
-            <h2 className="text-lg font-bold font-sans tracking-wide text-white uppercase">
+            <h2 className="text-base sm:text-lg font-bold font-sans tracking-wide text-white uppercase">
               REGISTER NEW GAME // ARMOURY VAULT
             </h2>
           </div>
@@ -99,21 +99,22 @@ export default function AddGameModal() {
               playUiClick();
               setIsAddModalOpen(false);
             }}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-rog-red transition-colors"
+            aria-label="Close modal"
+            className="min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-rog-red transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Quick Presets Bar */}
-        <div className="px-6 py-2.5 bg-[#0f0f15] border-b border-[#1c1c28] flex items-center space-x-2 overflow-x-auto text-xs">
+        <div className="px-4 sm:px-6 py-2.5 bg-[#0f0f15] border-b border-[#1c1c28] flex items-center space-x-2 overflow-x-auto rog-scroll-x text-xs flex-shrink-0">
           <span className="text-gray-400 font-mono text-[11px] whitespace-nowrap">QUICK TEMPLATES:</span>
           {QUICK_PRESETS.map((p, i) => (
             <button
               key={i}
               type="button"
               onClick={() => applyPreset(p)}
-              className="px-2.5 py-1 bg-[#1a1a26] hover:bg-[#252538] text-gray-200 hover:text-white border border-[#2c2c3e] rounded text-[11px] whitespace-nowrap transition-colors"
+              className="min-h-[36px] px-3 py-1 bg-[#1a1a26] hover:bg-[#252538] text-gray-200 hover:text-white border border-[#2c2c3e] rounded text-[11px] whitespace-nowrap transition-colors"
             >
               + {p.title.split(':')[0]}
             </button>
@@ -121,7 +122,7 @@ export default function AddGameModal() {
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           {error && (
             <div className="p-2.5 bg-rog-red/10 border border-rog-red text-rog-red text-xs rounded-lg font-mono">
               {error}
@@ -188,11 +189,12 @@ export default function AddGameModal() {
               </label>
               <input
                 type="number"
+                inputMode="decimal"
                 step="0.1"
                 min="0"
                 value={hoursPlayed}
                 onChange={(e) => setHoursPlayed(e.target.value)}
-                className="w-full bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
+                className="w-full min-h-[44px] bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
               />
             </div>
 
@@ -240,8 +242,9 @@ export default function AddGameModal() {
                   <button
                     key={star}
                     type="button"
+                    aria-label={`Rate ${star} stars`}
                     onClick={() => { playUiClick(); setRating(star); }}
-                    className={`w-7 h-7 rounded flex items-center justify-center border ${
+                    className={`min-w-[44px] min-h-[44px] sm:w-8 sm:h-8 sm:min-w-0 sm:min-h-0 rounded-lg flex items-center justify-center border ${
                       rating >= star
                         ? 'bg-yellow-500/20 border-yellow-500 text-yellow-400'
                         : 'bg-[#181824] border-[#2b2b3a] text-gray-500'
@@ -261,10 +264,11 @@ export default function AddGameModal() {
             </label>
             <input
               type="url"
+              inputMode="url"
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
               placeholder="https://images.unsplash.com/... or paste image URL"
-              className="w-full bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
+              className="w-full min-h-[44px] bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-mono"
             />
           </div>
 
@@ -278,7 +282,7 @@ export default function AddGameModal() {
               value={tags}
               onChange={(e) => setTags(e.target.value)}
               placeholder="Ray Tracing, DLSS 3, HDR, 240Hz"
-              className="w-full bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
+              className="w-full min-h-[44px] bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-base sm:text-xs text-white px-3 py-2 rounded-lg outline-none font-sans"
             />
           </div>
 
@@ -292,26 +296,26 @@ export default function AddGameModal() {
               value={personalNotes}
               onChange={(e) => setPersonalNotes(e.target.value)}
               placeholder="Average FPS, optimal graphics settings, gameplay thoughts..."
-              className="w-full bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-xs text-white p-3 rounded-lg outline-none font-sans"
+              className="w-full bg-[#181824] border border-[#2a2a3c] focus:border-rog-red text-base sm:text-xs text-white p-3 rounded-lg outline-none font-sans"
             />
           </div>
 
           {/* Submit Action Buttons */}
-          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#1f1f2e]">
+          <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#1f1f2e] pb-[env(safe-area-inset-bottom)]">
             <button
               type="button"
               onClick={() => {
                 playUiClick();
                 setIsAddModalOpen(false);
               }}
-              className="px-5 py-2 rounded-lg bg-[#181824] hover:bg-[#222232] text-xs font-mono text-gray-300 transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#181824] hover:bg-[#222232] text-xs font-mono text-gray-300 transition-colors"
             >
               Cancel
             </button>
 
             <button
               type="submit"
-              className="px-6 py-2 rounded-lg bg-rog-red hover:bg-[#ff1a47] text-white text-xs font-bold uppercase tracking-wider shadow-[0_0_15px_rgba(255,0,51,0.6)] transition-all"
+              className="min-h-[44px] px-6 py-2.5 rounded-lg bg-rog-red hover:bg-[#ff1a47] text-white text-xs font-bold uppercase tracking-wider shadow-[0_0_15px_rgba(255,0,51,0.6)] transition-all"
             >
               Save to Vault
             </button>
