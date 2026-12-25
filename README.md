@@ -138,7 +138,7 @@ All dependencies in [`package.json`](package.json) are exact-pinned and verified
 
 | Package | Version | Justification |
 | :--- | :--- | :--- |
-| `vite` | `8.3.5` | Fast ES module dev server and optimized Rollup production bundler |
+| `vite` | `8.4.6` | Fast ES module dev server and optimized Rollup production bundler |
 | `@vitejs/plugin-react` | `6.1.2` | JSX compilation and React Fast Refresh transform |
 | `tailwindcss` | `3.4.19` | Utility-first styling with custom ROG color/shadow/animation tokens |
 | `postcss` | `8.5.31` | CSS transformation pipeline required by Tailwind CSS |
