@@ -13,6 +13,11 @@ const GATEWAY_PASS = import.meta.env.VITE_GATEWAY_PASS || 'Game';
 const parsedInterval = Number(import.meta.env.VITE_TELEMETRY_INTERVAL_MS);
 const TELEMETRY_INTERVAL_MS =
   Number.isFinite(parsedInterval) && parsedInterval >= 250 ? parsedInterval : 1800;
+const GAMES_STORAGE_KEY = 'rog_vault_games_v21';
+const LEGACY_GAMES_STORAGE_KEYS = [
+  'rog_vault_games',
+  ...Array.from({ length: 19 }, (_, idx) => `rog_vault_games_v${idx + 2}`)
+];
 
 export function RogProvider({ children }) {
   // Authentication State
@@ -106,26 +111,10 @@ export function RogProvider({ children }) {
   // Games State
   const [games, setGames] = useState(() => {
     try {
-      localStorage.removeItem('rog_vault_games');
-      localStorage.removeItem('rog_vault_games_v2');
-      localStorage.removeItem('rog_vault_games_v3');
-      localStorage.removeItem('rog_vault_games_v4');
-      localStorage.removeItem('rog_vault_games_v5');
-      localStorage.removeItem('rog_vault_games_v6');
-      localStorage.removeItem('rog_vault_games_v7');
-      localStorage.removeItem('rog_vault_games_v8');
-      localStorage.removeItem('rog_vault_games_v9');
-      localStorage.removeItem('rog_vault_games_v10');
-      localStorage.removeItem('rog_vault_games_v11');
-      localStorage.removeItem('rog_vault_games_v12');
-      localStorage.removeItem('rog_vault_games_v13');
-      localStorage.removeItem('rog_vault_games_v14');
-      localStorage.removeItem('rog_vault_games_v15');
-      localStorage.removeItem('rog_vault_games_v16');
-      localStorage.removeItem('rog_vault_games_v17');
-      localStorage.removeItem('rog_vault_games_v18');
-      localStorage.removeItem('rog_vault_games_v19');
-      const saved = localStorage.getItem('rog_vault_games_v20');
+      for (const legacyKey of LEGACY_GAMES_STORAGE_KEYS) {
+        localStorage.removeItem(legacyKey);
+      }
+      const saved = localStorage.getItem(GAMES_STORAGE_KEY);
       if (saved) {
         return JSON.parse(saved);
       }
@@ -169,7 +158,7 @@ export function RogProvider({ children }) {
 
   // Persist Games
   useEffect(() => {
-    localStorage.setItem('rog_vault_games_v20', JSON.stringify(games));
+    localStorage.setItem(GAMES_STORAGE_KEY, JSON.stringify(games));
   }, [games]);
 
   // Persist Operating Mode
@@ -336,7 +325,7 @@ export function RogProvider({ children }) {
   const importLibrary = (newGames) => {
     if (Array.isArray(newGames)) {
       setGames(newGames);
-      localStorage.setItem('rog_vault_games_v18', JSON.stringify(newGames));
+      localStorage.setItem(GAMES_STORAGE_KEY, JSON.stringify(newGames));
       return true;
     }
     return false;
@@ -345,7 +334,7 @@ export function RogProvider({ children }) {
   const resetDefaults = () => {
     setGames(INITIAL_GAMES);
     setOperatingModeState('windows');
-    localStorage.removeItem('rog_vault_games_v18');
+    localStorage.removeItem(GAMES_STORAGE_KEY);
     localStorage.removeItem('rog_operating_mode');
     localStorage.removeItem('rog_system_specs');
     localStorage.removeItem('rog_user_alias');

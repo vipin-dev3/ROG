@@ -73,7 +73,7 @@ describe('ROG Gaming Vault UI components', () => {
     await user.click(screen.getByRole('button', { name: /Recently Played/i }));
 
     expect(screen.getByText(/Cyberpunk 2077/i)).toBeInTheDocument();
-    expect(screen.getByText(/Far Cry 5/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Far Cry 5/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/God of War/i)).not.toBeInTheDocument();
   });
 

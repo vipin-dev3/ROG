@@ -435,20 +435,20 @@ export const INITIAL_GAMES = [
     title: "Far Cry 5",
     genre: "FPS / Action Adventure",
     platform: "Ubisoft Connect",
-    hoursPlayed: 0.0,
-    lastPlayed: "Just now",
-    status: "Playing",
+    hoursPlayed: 46.5,
+    lastPlayed: "Today",
+    status: "Completed",
     rating: 5,
-    completionPercentage: 0,
+    completionPercentage: 100,
     profileMode: "Turbo",
     coverImage: "./covers/far-cry-5.jpg",
     bannerImage: "./covers/far-cry-5.jpg",
     description: "Welcome to Hope County, Montana, land of the free and the brave, but also home to a fanatical doomsday cult known as The Project at Eden's Gate. Stand up to Joseph Seed and his Heralds across vast open countryside, forests, and rivers.",
-    tags: ["Hope County", "Open World", "FPS", "Co-op", "Dunia Engine"],
-    achievementsUnlocked: 0,
+    tags: ["Hope County", "Open World", "FPS", "Co-op", "Mastered"],
+    achievementsUnlocked: 50,
     totalAchievements: 50,
     isFavorite: true,
-    personalNotes: "Deploying to Hope County, Montana. Ultra textures and volumetric fog look super crisp on the 240Hz ROG Nebula HDR display."
+    personalNotes: "Hope County liberated and Joseph Seed defeated! Ultra textures and volumetric fog run silky smooth on the 240Hz ROG Nebula HDR display."
   }
 ];
 

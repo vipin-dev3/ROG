@@ -27,6 +27,15 @@ describe('gamesData catalog integrity', () => {
       const relPath = game.coverImage.replace(/^\.\//, '');
       const fullPath = path.resolve(process.cwd(), 'public', relPath);
       expect(fs.existsSync(fullPath)).toBe(true);
+
+      if (game.id === 'game-cyberpunk2077') {
+        expect(game.status).toBe('Playing');
+        expect(game.hoursPlayed).toBe(1.0);
+      } else {
+        expect(game.status).toBe('Completed');
+        expect(game.rating).toBe(5);
+        expect(game.completionPercentage).toBe(100);
+      }
     }
   });
 
